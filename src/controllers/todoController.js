@@ -1,4 +1,4 @@
-import { addTodo, deleteTodo } from "../services/todoService.js";
+import { addTodo, deleteTodo, toggleTodo } from "../services/todoService.js";
 import { renderTodos } from "../views/todoViews.js";
 
 export function initTodoController() {
@@ -7,7 +7,12 @@ export function initTodoController() {
 
   function handleDelete(id) {
     deleteTodo(id);
-    renderTodos(handleDelete);
+    renderTodos(handleDelete, handleToggle);
+  }
+
+  function handleToggle(id) {
+    toggleTodo(id);
+    renderTodos(handleDelete, handleToggle);
   }
 
   addButton.addEventListener("click", () => {
@@ -15,7 +20,7 @@ export function initTodoController() {
     if (!text) return;
 
     addTodo(text);
-    renderTodos(handleDelete);
+    renderTodos(handleDelete, handleToggle);
 
     input.value = "";
   });
