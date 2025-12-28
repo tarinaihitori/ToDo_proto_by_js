@@ -6,3 +6,10 @@ export function addTodo(text) {
     text: text,
   });
 }
+
+export function deleteTodo(id) {
+  const index = todos.findIndex((todo) => todo.id === id);
+  if (index !== -1) {
+    todos.splice(index, 1);
+  }
+}
