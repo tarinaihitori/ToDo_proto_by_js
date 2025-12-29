@@ -1,9 +1,12 @@
 import { addTodo, deleteTodo, toggleTodo } from "../services/todoService.js";
 import { renderTodos } from "../views/todoViews.js";
 
+export let currentFilter = "all";
+
 export function initTodoController() {
   const input = document.querySelector("#todo-input");
   const addButton = document.querySelector("#add-btn");
+  const filterButtons = document.querySelectorAll("#filters button");
 
   function handleDelete(id) {
     deleteTodo(id);
@@ -14,6 +17,17 @@ export function initTodoController() {
     toggleTodo(id);
     renderTodos(handleDelete, handleToggle);
   }
+
+  function handleFilterChange(filter) {
+    currentFilter = filter;
+    renderTodos(handleDelete, handleToggle);
+  }
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      handleFilterChange(button.dataset.filter);
+    });
+  });
 
   addButton.addEventListener("click", () => {
     const text = input.value;

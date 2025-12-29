@@ -1,10 +1,19 @@
 import { todos } from "../models/todoModel.js";
+import { currentFilter } from "../controllers/todoController.js";
 
 export function renderTodos(onDelete, onToggle) {
   const ul = document.querySelector("#todo-list");
   ul.innerHTML = "";
+  let visibleTodos = todos;
 
-  todos.forEach((todo) => {
+  if (currentFilter === "active") {
+    visibleTodos = todos.filter((todo) => !todo.completed);
+  }
+  if (currentFilter === "completed") {
+    visibleTodos = todos.filter((todo) => todo.completed);
+  }
+
+  visibleTodos.forEach((todo) => {
     const li = document.createElement("li");
 
     if (todo.completed) {
