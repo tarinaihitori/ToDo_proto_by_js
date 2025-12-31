@@ -1,17 +1,26 @@
 import { todos } from "../models/todoModel.js";
 import { currentFilter } from "../controllers/todoController.js";
 
+const FILTER = {
+  ALL: "all",
+  ACTIVE: "active",
+  COMPLETED: "completed",
+};
+
+function getVisibleTodos(todos, filter) {
+  if (filter === FILTER.ACTIVE) {
+    return todos.filter((todo) => !todo.completed);
+  }
+  if (filter === FILTER.COMPLETED) {
+    return todos.filter((todo) => todo.completed);
+  }
+  return todos;
+}
+
 export function renderTodos(onDelete, onToggle) {
   const ul = document.querySelector("#todo-list");
   ul.innerHTML = "";
-  let visibleTodos = todos;
-
-  if (currentFilter === "active") {
-    visibleTodos = todos.filter((todo) => !todo.completed);
-  }
-  if (currentFilter === "completed") {
-    visibleTodos = todos.filter((todo) => todo.completed);
-  }
+  const visibleTodos = getVisibleTodos(todos, currentFilter);
 
   visibleTodos.forEach((todo) => {
     const li = document.createElement("li");

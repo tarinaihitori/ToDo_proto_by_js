@@ -23,11 +23,15 @@ export function initTodoController() {
     renderTodos(handleDelete, handleToggle);
   }
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      handleFilterChange(button.dataset.filter);
+  function setupFilterEvents(buttons) {
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        handleFilterChange(button.dataset.filter);
+      });
     });
-  });
+  }
+
+  setupFilterEvents(filterButtons);
 
   addButton.addEventListener("click", () => {
     const text = input.value;
@@ -39,5 +43,5 @@ export function initTodoController() {
     input.value = "";
   });
 
-  renderTodos(handleDelete);
+  renderTodos(handleDelete, handleToggle);
 }
