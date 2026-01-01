@@ -54,6 +54,10 @@ export function initTodoController() {
 
   addButton.addEventListener("click", () => {
     const text = input.value;
+    //ここでnull, 空文字チェックしているのはいいですね。
+    // コントローラーでやるか、それともサービスでももう一回バリデーションをするかなどは意外と論争があります。
+    // Design by Contract、防御的プログラミングあたりのワードで検索してみてください。
+    //最近はDesign by Contractが主流な気がします。
     if (!text) return;
 
     addTodo(text);

@@ -7,6 +7,8 @@ const FILTER = {
   COMPLETED: "completed",
 };
 
+//ここは現在、完了という条件しかないので、これでいいんですが、例えばcompeletedが今後、todoやdoing的なstatusとして扱いたいとなったときに
+//completedをstatusにしてenum的に入れれるようになったときのことは考えておきたいです。
 function getVisibleTodos(todos, filter) {
   if (filter === FILTER.ACTIVE) {
     return todos.filter((todo) => !todo.completed);
