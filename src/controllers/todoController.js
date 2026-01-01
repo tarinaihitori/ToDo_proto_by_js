@@ -20,6 +20,11 @@ export function initTodoController() {
 
   function handleFilterChange(filter) {
     currentFilter = filter;
+
+    document.querySelectorAll("#filters button").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.filter === filter);
+    });
+
     renderTodos(handleDelete, handleToggle);
   }
 

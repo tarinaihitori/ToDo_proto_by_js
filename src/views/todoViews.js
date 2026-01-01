@@ -48,9 +48,9 @@ export function renderTodos(onDelete, onToggle) {
       onToggle(todo.id);
     });
 
+    li.appendChild(checkbox);
     li.appendChild(span);
     li.appendChild(deleteButton);
-    li.appendChild(checkbox);
     ul.appendChild(li);
   });
 }
