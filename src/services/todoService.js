@@ -21,3 +21,10 @@ export function toggleTodo(id) {
 
   todo.completed = !todo.completed;
 }
+
+export function updateTodo(id, newText) {
+  const todo = todos.find((todo) => todo.id === id);
+  if (!todo) return;
+
+  todo.text = newText;
+}

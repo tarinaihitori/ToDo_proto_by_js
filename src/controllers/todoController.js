@@ -1,4 +1,9 @@
-import { addTodo, deleteTodo, toggleTodo } from "../services/todoService.js";
+import {
+  addTodo,
+  deleteTodo,
+  toggleTodo,
+  updateTodo,
+} from "../services/todoService.js";
 import { renderTodos } from "../views/todoViews.js";
 
 export let currentFilter = "all";
@@ -8,14 +13,18 @@ export function initTodoController() {
   const addButton = document.querySelector("#add-btn");
   const filterButtons = document.querySelectorAll("#filters button");
 
+  function handleRender() {
+    renderTodos(handleDelete, handleToggle, handleUpdate);
+  }
+
   function handleDelete(id) {
     deleteTodo(id);
-    renderTodos(handleDelete, handleToggle);
+    handleRender();
   }
 
   function handleToggle(id) {
     toggleTodo(id);
-    renderTodos(handleDelete, handleToggle);
+    handleRender();
   }
 
   function handleFilterChange(filter) {
@@ -25,7 +34,12 @@ export function initTodoController() {
       btn.classList.toggle("active", btn.dataset.filter === filter);
     });
 
-    renderTodos(handleDelete, handleToggle);
+    handleRender();
+  }
+
+  function handleUpdate(id, newText) {
+    updateTodo(id, newText);
+    handleRender();
   }
 
   function setupFilterEvents(buttons) {
@@ -43,10 +57,10 @@ export function initTodoController() {
     if (!text) return;
 
     addTodo(text);
-    renderTodos(handleDelete, handleToggle);
+    handleRender();
 
     input.value = "";
   });
 
-  renderTodos(handleDelete, handleToggle);
+  handleRender();
 }

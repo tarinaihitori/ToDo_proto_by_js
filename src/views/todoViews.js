@@ -17,7 +17,7 @@ function getVisibleTodos(todos, filter) {
   return todos;
 }
 
-export function renderTodos(onDelete, onToggle) {
+export function renderTodos(onDelete, onToggle, onUpdate) {
   const ul = document.querySelector("#todo-list");
   ul.innerHTML = "";
   const visibleTodos = getVisibleTodos(todos, currentFilter);
@@ -31,6 +31,32 @@ export function renderTodos(onDelete, onToggle) {
 
     const span = document.createElement("span");
     span.textContent = todo.text;
+
+    span.addEventListener("dblclick", () => {
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = todo.text;
+
+      li.replaceChild(input, span);
+      input.focus();
+
+      function finishEdit() {
+        const newText = input.value.trim();
+        if (newText) {
+          onUpdate(todo.id, newText);
+        } else {
+          onUpdate(todo.id, newText);
+        }
+      }
+
+      input.addEventListener("blur", finishEdit);
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          finishEdit();
+        }
+      });
+    });
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "削除";
